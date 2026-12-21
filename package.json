@@ -2,6 +2,7 @@
   "name": "compass-app",
   "version": "1.0.0",
   "main": "expo-router/entry",
+  "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@expo/ui": "~58.2.0",
     "expo": "~58.1.4",
