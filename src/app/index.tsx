@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import Location from "@/Location";
+import Location from "@/location";
 
 export default function Index() {
   return (

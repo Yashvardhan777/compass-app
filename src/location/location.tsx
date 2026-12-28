@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import React, { useEffect, useRef } from "react";
-import { Animated, View } from "react-native";
+import { Animated, StyleSheet, Text, View } from "react-native";
 
 import { useDirectionCalc } from "./hooks/useDirectionCalc";
 
@@ -22,34 +22,56 @@ const Location = () => {
   });
 
   return (
-    <View style={{ position: "relative" }}>
+    <View style={styles.container}>
       <Image
         source={require("@/assets/compass.png")}
         contentFit="cover"
         transition={1000}
-        style={{ width: 350, height: 350, alignSelf: "center" }}
+        style={styles.image}
       />
       <Animated.View
         style={{
-          width: 300,
-          height: 2,
-          top: 173,
-          left: 30,
-          backgroundColor: "black",
-          position: "absolute",
+          ...styles.pointer,
           transform: [{ rotate: rotateInterpolate }],
         }}
       >
-        <View
-          style={{
-            width: 150,
-            height: 2,
-            backgroundColor: "red",
-          }}
-        />
+        <View style={styles.redPointer} />
       </Animated.View>
+
+      {locationHeading === -1 && (
+        <Text style={styles.text}>Please enable location</Text>
+      )}
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    position: "relative",
+  },
+  image: {
+    width: 350,
+    height: 350,
+    alignSelf: "center",
+  },
+  pointer: {
+    width: 300,
+    height: 2,
+    top: 173,
+    left: 30,
+    backgroundColor: "black",
+    position: "absolute",
+  },
+  redPointer: {
+    width: 150,
+    height: 2,
+    backgroundColor: "red",
+  },
+  text: {
+    alignSelf: "center",
+    marginVertical: 24,
+    color: "red",
+  },
+});
 
 export default React.memo(Location);
