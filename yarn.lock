@@ -2128,6 +2128,13 @@ expo-router@~58.1.1:
     sf-symbols-typescript "^2.1.0"
     standard-navigation "^0.0.5"
 
+expo-sensors@^58.0.5:
+  version "58.0.5"
+  resolved "https://registry.yarnpkg.com/expo-sensors/-/expo-sensors-58.0.5.tgz#717f179ce0a9e54050132294cbf520c1e6186543"
+  integrity sha512-oN+ooGlT6pRc0O6oS84p1GV2sBuYmaWSGhwSbIHZFg+VTZhPZAP4BRFnqPyiFGArNDb5baQKetLY/2Rq4K3bOw==
+  dependencies:
+    invariant "^2.2.4"
+
 expo-server@^58.1.2:
   version "58.1.2"
   resolved "https://registry.yarnpkg.com/expo-server/-/expo-server-58.1.2.tgz#9f62285a69c67243ff8f70539a9da2b98fe592f5"
