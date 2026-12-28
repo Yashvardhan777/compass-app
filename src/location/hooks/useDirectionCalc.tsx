@@ -1,10 +1,24 @@
-import { Platform } from "react-native";
-import { useDirectionCalcAndroid } from "./useDirectionCalcAndroid";
-import { useDirectionCalcIos } from "./useDirectionCalcIos";
+import * as Location from "expo-location";
+import { useEffect, useState } from "react";
 
 export const useDirectionCalc = () => {
-  const isIosDevice = Platform.OS === "ios";
+  const [locationHeading, setLocationHeading] = useState<number>(0);
 
-  if (isIosDevice) return useDirectionCalcIos();
-  return useDirectionCalcAndroid();
+  useEffect(() => {
+    (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        return;
+      }
+      let locationSubscription = await Location.watchHeadingAsync((head) =>
+        setLocationHeading(head.trueHeading),
+      );
+
+      return () => {
+        locationSubscription && locationSubscription.remove();
+      };
+    })();
+  }, []);
+
+  return locationHeading;
 };
